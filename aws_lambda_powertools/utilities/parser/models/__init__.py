@@ -151,6 +151,7 @@ if TYPE_CHECKING:
     from .sns import SnsModel, SnsNotificationModel, SnsRecordModel
     from .sqs import SqsAttributesModel, SqsModel, SqsMsgAttributeModel, SqsRecordModel
     from .transfer_family import TransferFamilyAuthorizer
+    from .tumbling_window import TumblingWindowModel
     from .vpc_lattice import VpcLatticeModel
     from .vpc_latticev2 import VpcLatticeV2Model
 
@@ -277,6 +278,7 @@ _MODEL_MODULES = {
     "SqsMsgAttributeModel": "sqs",
     "SqsRecordModel": "sqs",
     "TransferFamilyAuthorizer": "transfer_family",
+    "TumblingWindowModel": "tumbling_window",
     "VpcLatticeModel": "vpc_lattice",
     "VpcLatticeV2Model": "vpc_latticev2",
 }
@@ -392,6 +394,7 @@ __all__ = [
     "S3SqsEventNotificationModel",
     "S3SqsEventNotificationRecordModel",
     "TransferFamilyAuthorizer",
+    "TumblingWindowModel",
     "APIGatewayProxyEventModel",
     "APIGatewayEventRequestContext",
     "APIGatewayEventAuthorizer",

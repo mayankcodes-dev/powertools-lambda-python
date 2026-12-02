@@ -130,3 +130,30 @@ def test_kinesis_stream_event_with_cloud_watch_logs_data_fails_using_envelope():
     # THEN a ValueError should be thrown
     with pytest.raises(ValueError):
         envelopes.KinesisDataStreamEnvelope().parse(raw_event, CloudWatchLogsDecode)
+
+
+def test_kinesis_data_stream_with_tumbling_window_event():
+    raw_event = load_event("kinesisStreamTumblingWindowEvent.json")
+    parsed_event = KinesisDataStreamModel(**raw_event)
+
+    assert len(parsed_event.Records) == 1
+    assert parsed_event.window is not None
+    assert parsed_event.window.start.strftime("%Y-%m-%dT%H:%M:%SZ") == raw_event["window"]["start"]
+    assert parsed_event.window.end.strftime("%Y-%m-%dT%H:%M:%SZ") == raw_event["window"]["end"]
+    assert parsed_event.state == raw_event["state"]
+    assert parsed_event.shardId == raw_event["shardId"]
+    assert parsed_event.eventSourceARN == raw_event["eventSourceARN"]
+    assert parsed_event.isFinalInvokeForWindow is False
+    assert parsed_event.isWindowTerminatedEarly is False
+
+
+def test_kinesis_data_stream_without_tumbling_window_defaults_none():
+    raw_event = load_event("kinesisStreamEventOneRecord.json")
+    parsed_event = KinesisDataStreamModel(**raw_event)
+
+    assert parsed_event.window is None
+    assert parsed_event.state is None
+    assert parsed_event.shardId is None
+    assert parsed_event.eventSourceARN is None
+    assert parsed_event.isFinalInvokeForWindow is None
+    assert parsed_event.isWindowTerminatedEarly is None
